@@ -1,0 +1,203 @@
+.plugin-palette-layer {
+  --palette-columns: 32;
+  --palette-grid-gap: 10px;
+  position: absolute;
+  inset: 10px;
+  z-index: 25;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--palette-columns), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--palette-grid-gap);
+}
+
+.plugin-palette-layer > * { grid-row: 1; }
+
+.plugin-palette {
+  --palette-control-width: clamp(36px, 6vw, 56px);
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  border-radius: 8px;
+  background: #141414;
+}
+
+.plugin-palette-trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plugin-palette-trigger-label[data-icon="true"] { font-size: 1.65em; }
+
+.plugin-palette-trigger-label[data-plugin-id="builtin.emoji-picker"][data-icon="true"] {
+  font-size: 2.1em;
+  line-height: 1.2;
+}
+
+.plugin-palette button {
+  border: 0;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.plugin-palette button:active { background: #555; }
+
+.plugin-palette > .plugin-palette-control {
+  flex: 0 0 auto;
+  width: var(--palette-control-width);
+  font-size: 1.35rem;
+}
+
+.plugin-palette-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plugin-palette-back img {
+  width: 45%;
+  height: 45%;
+  object-fit: contain;
+}
+
+.plugin-palette-scroll {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #818181 transparent;
+  touch-action: pan-x;
+}
+
+.plugin-palette-scroll > .plugin-palette-item {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 44px;
+  padding-inline: 12px;
+  white-space: nowrap;
+  touch-action: pan-x;
+}
+
+.plugin-palette-item[data-icon="true"] { font-size: 1.8rem; }
+
+.plugin-palette[data-plugin-id="builtin.emoji-picker"][data-categories="false"] > .plugin-palette-control,
+.plugin-palette[data-plugin-id="builtin.text-snippets"] > .plugin-palette-back {
+  width: calc(var(--palette-control-width) * 2);
+}
+
+.plugin-palette[data-plugin-id="builtin.emoji-picker"][data-categories="false"] .plugin-palette-scroll,
+.plugin-palette[data-flat="true"] .plugin-palette-scroll {
+  scrollbar-width: none;
+}
+
+.plugin-palette[data-flat="true"] .plugin-palette-item {
+  max-width: min(100%, 32rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plugin-palette[data-plugin-id="builtin.text-snippets"] .plugin-palette-item {
+  box-sizing: border-box;
+  min-width: calc((100cqw + var(--palette-grid-gap)) / var(--palette-columns) * 2 - var(--palette-grid-gap));
+}
+
+.plugin-palette-empty {
+  align-self: center;
+  padding-inline: 12px;
+}
+
+.plugin-palette-title {
+  flex: 0 0 auto;
+  align-self: center;
+  padding-inline: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.plugin-palette[data-categories="true"] {
+  container-type: inline-size;
+  --category-gap: 6px;
+  --category-space: calc(100cqw - var(--category-count) * var(--category-gap));
+  --category-width: max(44px, calc(var(--category-space) / (var(--category-count) + 1)));
+  --category-close-width: var(--category-width);
+  gap: var(--category-gap);
+}
+
+.plugin-palette[data-categories="true"] > .plugin-palette-control { width: var(--category-close-width); }
+.plugin-palette[data-categories="true"] .plugin-palette-scroll { gap: var(--category-gap); }
+
+.plugin-palette[data-categories="true"] .plugin-palette-item {
+  flex-basis: var(--category-width);
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plugin-palette[data-categories="true"] .plugin-palette-item:first-child { flex-grow: 1; }
+
+@supports (width: round(down, 1.5px, 1px)) {
+  .plugin-palette[data-categories="true"] {
+    --category-width: max(44px, round(down, var(--category-space) / (var(--category-count) + 1), 1px));
+    --category-close-width: max(var(--category-width), round(down,
+      (var(--category-space) - (var(--category-count) - 1) * var(--category-width)) / 2, 1px));
+  }
+}
+
+.plugin-palette[data-plugin-id="builtin.emoji-picker"][data-categories="true"] {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: minmax(0, 1fr);
+  container-type: normal;
+  gap: normal;
+}
+
+.plugin-palette[data-plugin-id="builtin.emoji-picker"][data-categories="true"] > .plugin-palette-control {
+  grid-column: 1 / span 6;
+  width: 100%;
+}
+
+.plugin-palette[data-plugin-id="builtin.emoji-picker"][data-categories="true"] .plugin-palette-scroll {
+  display: grid;
+  grid-column: 7 / -1;
+  grid-template-columns: subgrid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: normal;
+}
+
+.plugin-palette[data-plugin-id="builtin.emoji-picker"][data-categories="true"] .plugin-palette-item {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding-inline: 4px;
+  line-height: 1.1;
+}
+
+.plugin-palette-category-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: .875rem;
+}
+
+.plugin-palette-error {
+  align-self: center;
+  flex: 0 1 auto;
+  max-width: 48%;
+  margin-right: 8px;
+  color: #ffb9b9;
+  font-size: .875rem;
+  line-height: 1.25;
+}

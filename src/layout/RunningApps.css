@@ -1,0 +1,169 @@
+.running-apps {
+  --running-app-icon-width: clamp(42px, 4vw, 74px);
+  --running-app-gap: 6px;
+  --running-app-padding: 4px;
+  --running-app-background: #333;
+  position: relative;
+  display: flex;
+  gap: var(--running-app-gap);
+  min-width: 0;
+  min-height: 0;
+  border-radius: 8px;
+  background: var(--running-app-background);
+  color: #fff;
+  transition: opacity 320ms ease-in-out, transform 320ms ease-in-out;
+}
+
+.running-apps[data-expanded="true"] { background: #202020; }
+
+.running-apps.profile-widget-enter-prepare { transition: none; }
+.running-apps.profile-widget-entering { animation: none; }
+
+.audio-profile .running-apps.profile-widget-exiting { animation: none; }
+
+.running-apps.layout-shortcut-anchor { touch-action: pan-x; }
+
+.running-app-scroll {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: var(--running-app-gap);
+  min-width: 0;
+  padding: var(--running-app-padding);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+
+.running-app-list { position: relative; }
+.running-apps[data-expanded="true"] .running-app-list {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.running-app-row {
+  position: relative;
+  display: flex;
+  gap: var(--running-app-gap);
+}
+
+.running-apps[data-alignment="center"] .running-app-row,
+.running-apps[data-alignment="right"] .running-app-row { margin-inline-start: auto; }
+.running-apps[data-alignment="center"] .running-app-row { margin-inline-end: auto; }
+
+.running-apps[data-alignment="center"] .running-app-window-list { justify-content: safe center; }
+.running-apps[data-alignment="right"] .running-app-window-list { justify-content: safe flex-end; }
+
+.running-apps button {
+  flex: 0 0 auto;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--running-app-background);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.running-apps button:active { background: #454c56; }
+.running-apps button:disabled { cursor: default; }
+.running-apps .running-app-icon,
+.running-apps .running-app-icon:active { background: transparent; }
+
+.running-app-icon {
+  opacity: 1;
+  transition: opacity var(--running-app-fade-duration) ease;
+}
+
+.running-app-icon[data-closing="true"] { opacity: 0; }
+
+@starting-style {
+  .running-app-icon { opacity: 0; }
+}
+
+.running-app-indicator,
+.running-app-window::after {
+  position: absolute;
+  height: 3px;
+  border-radius: 4px;
+  background: #8ac4ff;
+  pointer-events: none;
+  scale: 0 1;
+  transition: scale 150ms ease-out;
+}
+
+.running-app-indicator[data-visible="true"],
+.running-app-window[aria-current="true"]::after { scale: 1; }
+
+@starting-style {
+  .running-app-indicator[data-visible="true"],
+  .running-app-window[aria-current="true"]::after { scale: 0 1; }
+}
+
+.running-app-indicator {
+  bottom: 3px;
+  left: calc(var(--running-app-icon-width) * .2);
+  width: calc(var(--running-app-icon-width) * .6);
+  translate: calc(var(--running-app-index) * (var(--running-app-icon-width) + var(--running-app-gap))) 0;
+}
+
+.running-app-indicator[data-sliding="true"] {
+  transition: translate 220ms ease-out, scale 150ms ease-out;
+}
+
+.running-app-window::after {
+  inset: auto 20% 3px;
+  content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-apps,
+  .running-app-indicator[data-sliding],
+  .running-app-window::after,
+  .running-app-icon { transition: none; }
+}
+
+.running-app-icon,
+.running-app-close {
+  display: grid;
+  place-items: center;
+  width: var(--running-app-icon-width);
+}
+
+.running-app-icon img { width: min(65%, 44px); height: min(65%, 44px); object-fit: contain; }
+.running-apps .running-app-close {
+  margin-block: var(--running-app-padding);
+  margin-inline-start: var(--running-app-padding);
+  font-size: 1.375rem;
+}
+
+.running-apps[data-alignment="right"] .running-app-close {
+  order: 1;
+  margin-inline: 0 var(--running-app-padding);
+}
+
+.running-app-count { position: absolute; top: 2px; right: 5px; font-size: .75rem; }
+
+.running-apps .running-app-window {
+  max-width: min(100%, 24rem);
+  padding-inline: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.running-app-empty { align-self: center; padding-inline: 8px; color: #cbd0d7; }
+.running-app-error {
+  position: absolute;
+  inset: auto 4px 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #33252b;
+  color: #ffbec8;
+  font-size: .8rem;
+  pointer-events: none;
+}

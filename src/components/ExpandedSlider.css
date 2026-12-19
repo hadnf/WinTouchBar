@@ -1,0 +1,36 @@
+.expanded-slider-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  touch-action: none;
+}
+
+.expanded-slider-range::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #38a7ff 0%,
+    #38a7ff calc(var(--slider-progress) * 100%),
+    #747474 calc(var(--slider-progress) * 100%),
+    #747474 100%
+  );
+}
+
+.expanded-slider-range::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -10.5px;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+}
+
+.expanded-slider-range:disabled { opacity: 0.35; }
+
+.local-slider-value { flex-basis: auto; min-width: 3ch; }

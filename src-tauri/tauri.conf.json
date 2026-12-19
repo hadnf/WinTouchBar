@@ -1,0 +1,124 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WinTouchBar",
+  "mainBinaryName": "WinTouchBar",
+  "version": "0.1.0",
+  "identifier": "app.wintouchbar.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1422",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "WinTouchBar",
+        "width": 2560,
+        "height": 100,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "visible": false,
+        "focusable": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": true
+      },
+      {
+        "label": "settings",
+        "title": "WinTouchBar Settings",
+        "url": "settings.html",
+        "create": false,
+        "width": 400,
+        "height": 360,
+        "center": true,
+        "resizable": false,
+        "maximizable": false,
+        "skipTaskbar": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "ipc": {
+      "allow": [
+        "list_local_plugins",
+        "install_local_plugin",
+        "capture_plugin_text_target",
+        "insert_plugin_text",
+        "get_system_usage",
+        "get_game_telemetry",
+        "list_usage_gpus",
+        "press_hotkey_sequence",
+        "press_media_toggle",
+        "press_media_next",
+        "press_media_previous",
+        "collapse_window",
+        "expand_window",
+        "set_layout_editing",
+        "set_layout_shortcut_height",
+        "set_widget_editor",
+        "set_ui_locale",
+        "get_clock_display",
+        "get_startup_state",
+        "set_startup_enabled",
+        "get_keyboard_icon",
+        "pick_widget_icon",
+        "pick_application",
+        "open_application",
+        "open_website",
+        "get_system_volume",
+        "set_system_volume",
+        "get_media_timeline",
+        "get_media_metadata",
+        "seek_media_position",
+        "begin_touch_interaction",
+        "end_touch_interaction",
+        "get_game_title_patterns",
+        "get_game_mode",
+        "set_game_profile_rules",
+        "get_foreground_title",
+        "get_text_input_state",
+        "save_game_title_patterns",
+        "list_visible_window_titles",
+        "list_running_apps",
+        "get_running_app_icons",
+        "toggle_running_app_window",
+        "get_move_window_status",
+        "toggle_foreground_window_placement",
+        "media:get_info",
+        "media:play",
+        "media:pause",
+        "media:toggle_pause",
+        "media:stop",
+        "media:next",
+        "media:previous",
+        "media:seek",
+        "media:set_position",
+        "media:set_volume",
+        "media:set_loop",
+        "media:set_shuffle"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "WinTouchBar",
+    "targets": ["nsis"],
+    "windows": {
+      "nsis": {
+        "installerHooks": "installer-hooks.nsh"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

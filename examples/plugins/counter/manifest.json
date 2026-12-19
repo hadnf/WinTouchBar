@@ -1,0 +1,44 @@
+{
+  "id": "example.counter",
+  "version": "1.0.0",
+  "name": "Example",
+  "actions": [
+    {
+      "id": "count",
+      "kind": "button",
+      "name": "Counter",
+      "names": { "ja": "カウンター", "zh-CN": "计数器" },
+      "icon": "＋",
+      "script": "counter.js",
+      "longPress": true,
+      "width": { "initial": 2, "min": 1, "max": 4 },
+      "settingsVersion": 1,
+      "defaultSettings": { "label": "Count", "increment": 1 },
+      "settingsFields": {
+        "label": { "type": "text", "label": "Label" },
+        "increment": { "type": "number", "label": "Increment", "min": 1, "max": 100, "step": 1 }
+      },
+      "settingsByLocale": { "ja": { "label": "回数" }, "zh-CN": { "label": "次数" } }
+    },
+    {
+      "id": "slider",
+      "kind": "slider",
+      "name": "Number Slider",
+      "names": { "ja": "数値スライダー", "zh-CN": "数值滑块" },
+      "script": "slider.js",
+      "slider": { "min": 0, "max": 100, "step": 1, "initial": 0, "longPressDrag": true },
+      "width": { "initial": 2, "min": 1, "max": 4 }
+    },
+    {
+      "id": "menu",
+      "kind": "menu",
+      "name": "Prime Quiz",
+      "names": { "ja": "素数クイズ", "zh-CN": "质数问答" },
+      "script": "menu.js",
+      "editor": "settings.html",
+      "defaultSettings": { "label": "Prime Quiz", "upperLimit": 100 },
+      "settingsByLocale": { "ja": { "label": "素数クイズ" }, "zh-CN": { "label": "质数问答" } },
+      "width": { "initial": 3, "min": 2, "max": 6 }
+    }
+  ]
+}

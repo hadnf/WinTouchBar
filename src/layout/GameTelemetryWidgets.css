@@ -1,0 +1,33 @@
+.network-usage-widget { gap: min(4px, 6cqh); }
+.network-usage-direction {
+  display: flex;
+  align-items: center;
+  gap: min(6px, 4cqw);
+  max-width: 100%;
+  font-size: min(1.25rem, 17cqw, 31cqh);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #95cfff;
+}
+.network-usage-direction[data-direction="down"] { color: #a2e8c5; }
+.network-usage-direction strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+.network-usage-arrow {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+.network-usage-direction[data-direction="down"] .network-usage-arrow { rotate: 180deg; }
+
+.fps-install-message {
+  margin: 0;
+  width: 94%;
+  font-size: min(.9rem, 7.5cqw, 26cqh);
+  line-height: 1.25;
+  text-align: center;
+}

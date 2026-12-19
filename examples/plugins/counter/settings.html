@@ -1,0 +1,36 @@
+<style>
+  body { margin: 12px; color: #fff; background: #222; font: 1rem system-ui; }
+  label { display: block; margin-bottom: 12px; }
+  input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; font: inherit; }
+</style>
+<label><span id="title-label"></span><input id="title" maxlength="48"></label>
+<label><span id="limit-label"></span><input id="limit" type="number" min="8" max="10000" step="1" required></label>
+<script>
+  const title = document.getElementById('title');
+  const limit = document.getElementById('limit');
+  const labels = {
+    en: ['Menu title', 'Maximum number'],
+    ja: ['ボタンの名前', '出題範囲の上限'],
+    'zh-CN': ['菜单标题', '出题范围上限'],
+  };
+  addEventListener('touchbar-ready', () => {
+    const [titleLabel, limitLabel] = labels[touchBar.locale] ?? labels.en;
+    document.getElementById('title-label').textContent = titleLabel;
+    document.getElementById('limit-label').textContent = limitLabel;
+    const settings = touchBar.getSettings();
+    title.value = settings.label ?? '';
+    limit.value = Number.isInteger(settings.upperLimit) ? Math.max(8, Math.min(10000, settings.upperLimit)) : 100;
+    title.addEventListener('input', () => touchBar.setSettings({ ...touchBar.getSettings(), label: title.value }));
+    limit.addEventListener('input', () => {
+      if (limit.validity.valid) {
+        touchBar.setSettings({ ...touchBar.getSettings(), upperLimit: limit.valueAsNumber });
+      }
+    });
+    limit.addEventListener('blur', () => {
+      if (!limit.validity.valid) {
+        const savedLimit = touchBar.getSettings().upperLimit;
+        limit.value = Number.isInteger(savedLimit) ? Math.max(8, Math.min(10000, savedLimit)) : 100;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,122 @@
+.wheel-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px 12px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 7px;
+  background: #333a47;
+  color: #f3f5f9;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wheel-picker-trigger > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wheel-picker-trigger::after { content: "↕"; flex: none; }
+.wheel-picker-trigger:disabled { opacity: .5; cursor: default; }
+
+.wheel-picker-dialog {
+  --wheel-row: 2.75rem;
+  --wheel-edge: calc(2 * var(--wheel-row));
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 16px;
+  border: 1px solid #59616e;
+  border-radius: 12px;
+  background: #1c222c;
+  color: #f3f5f9;
+  font: 1rem/1.35 "Segoe UI", "Meiryo", sans-serif;
+}
+
+.wheel-picker-dialog[data-align-top-left="true"] { margin: 12px auto auto 12px; }
+.wheel-picker-dialog::backdrop { background: rgb(9 12 18 / 65%); }
+.wheel-picker-dialog h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.wheel-picker-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+.wheel-picker-actions button {
+  width: 7.5em;
+  padding: 3px 12px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 7px;
+  background: #333a47;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wheel-picker-actions .wheel-picker-confirm { background: #d5e6fa; color: #172638; border-color: #d5e6fa; font-weight: 600; }
+
+
+.wheel-picker-frame { position: relative; background: #171b22; border-radius: 7px; }
+.wheel-picker-frame::before {
+  position: absolute;
+  inset: var(--wheel-edge) 4px auto;
+  height: var(--wheel-row);
+  border-radius: 7px;
+  background: #25354a;
+  pointer-events: none;
+  content: "";
+}
+
+.wheel-picker-list {
+  position: relative;
+  height: calc(var(--wheel-row) + 2 * var(--wheel-edge));
+  box-sizing: border-box;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.wheel-picker-list::before,
+.wheel-picker-list::after {
+  display: block;
+  height: var(--wheel-edge);
+  content: "";
+}
+
+.wheel-picker-option {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  box-sizing: border-box;
+  height: var(--wheel-row);
+  padding-inline: 14px;
+  scroll-snap-align: center;
+  color: #b1bbc9;
+  text-align: center;
+  cursor: pointer;
+}
+
+@supports (background-clip: text) {
+  .wheel-picker-option {
+    --highlight-start: calc(var(--wheel-scroll, 0px) - var(--wheel-option-index) * var(--wheel-row));
+    --highlight-end: calc(var(--highlight-start) + var(--wheel-row));
+    background: linear-gradient(to bottom,
+      #b1bbc9 var(--highlight-start),
+      #fff var(--highlight-start) var(--highlight-end),
+      #b1bbc9 var(--highlight-end));
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.wheel-picker-option > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+@media (max-height: 380px) {
+  .wheel-picker-dialog { --wheel-edge: var(--wheel-row); }
+}

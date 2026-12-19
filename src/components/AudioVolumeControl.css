@@ -1,0 +1,167 @@
+.profile-grid-layer {
+  position: absolute;
+  inset: 10px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.audio-volume-overlay {
+  position: absolute;
+  inset: 10px;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.audio-panel-background,
+.audio-slider-area {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.audio-panel-background {
+  z-index: 0;
+  border-radius: 8px;
+  background: #333;
+  opacity: 0;
+  transform: scaleX(0.13);
+}
+
+.audio-expand-right .audio-panel-background { transform-origin: left center; }
+.audio-expand-left .audio-panel-background { transform-origin: right center; }
+
+.audio-slider-area {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 22px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-speaker {
+  flex: 0 0 auto;
+  width: 28px;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  filter: grayscale(1) brightness(1.8);
+}
+
+.audio-volume-value {
+  flex: 0 0 62px;
+  color: #f2f2f2;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.audio-trigger-source,
+.audio-trigger-button {
+  z-index: 3;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  touch-action: none;
+  transform: scale(1);
+  transition: transform 90ms ease-out, background-color 90ms ease-out, box-shadow 90ms ease-out;
+  will-change: transform;
+}
+
+.audio-trigger-source {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-trigger-button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-trigger-source.is-pressing,
+.audio-trigger-source:active,
+.audio-trigger-button:active {
+  transform: scale(0.9);
+  background: #292929;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 45%);
+}
+
+.audio-headphone-icon,
+.audio-close-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 150ms ease, transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.audio-headphone-icon {
+  width: 40%;
+  height: 40%;
+  object-fit: contain;
+  opacity: 1;
+}
+
+.audio-close-icon {
+  opacity: 0;
+  font-size: 30px;
+  font-weight: 300;
+}
+
+.audio-opening .audio-panel-background { animation: audio-panel-open 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.audio-opening .audio-slider-area { animation: audio-slider-in 240ms 80ms ease-out both; }
+.audio-open .audio-panel-background { opacity: 1; transform: scaleX(1); }
+.audio-open .audio-slider-area { opacity: 1; transform: translateX(0); pointer-events: auto; }
+.audio-closing .audio-panel-background { animation: audio-panel-close 320ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+.audio-closing .audio-slider-area { animation: audio-slider-out 180ms ease-in both; }
+
+.audio-opening .audio-trigger-button,
+.audio-open .audio-trigger-button,
+.audio-closing .audio-trigger-button { opacity: 1; }
+.audio-opening .audio-trigger-button,
+.audio-open .audio-trigger-button { pointer-events: auto; }
+
+.audio-opening .audio-close-icon,
+.audio-open .audio-close-icon { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.audio-closing .audio-close-icon { opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+
+.audio-profile .audio-main-layer > * { will-change: opacity, transform; }
+.audio-profile.audio-opening .audio-shift-left { animation: audio-main-left-out 320ms ease-in-out both; pointer-events: none; }
+.audio-profile.audio-opening .audio-shift-right { animation: audio-main-right-out 320ms ease-in-out both; pointer-events: none; }
+.audio-profile.audio-open .audio-shift-left { opacity: 0; transform: translateX(-70px); pointer-events: none; }
+.audio-profile.audio-open .audio-shift-right { opacity: 0; transform: translateX(70px); pointer-events: none; }
+.audio-profile.audio-closing .audio-shift-left { animation: audio-main-left-in 320ms ease-in-out both; pointer-events: none; }
+.audio-profile.audio-closing .audio-shift-right { animation: audio-main-right-in 320ms ease-in-out both; pointer-events: none; }
+
+.audio-expand-right { --audio-slide-from: -36px; }
+.audio-expand-left { --audio-slide-from: 36px; }
+
+@keyframes audio-panel-open { from { opacity: 1; transform: scaleX(0.13); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes audio-panel-close { from { opacity: 1; transform: scaleX(1); } to { opacity: 1; transform: scaleX(0.13); } }
+@keyframes audio-slider-in { from { opacity: 0; transform: translateX(var(--audio-slide-from)); } to { opacity: 1; transform: translateX(0); } }
+@keyframes audio-slider-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(var(--audio-slide-from)); } }
+@keyframes audio-main-left-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-70px); } }
+@keyframes audio-main-right-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(70px); } }
+@keyframes audio-main-left-in { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes audio-main-right-in { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: translateX(0); } }
