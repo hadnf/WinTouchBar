@@ -4,7 +4,7 @@
 
 ## WinTouchBarとは
 
-WinTouchBarは、XENEON EDGEなどのタッチディスプレイにショートカットやシステム情報を表示するWindowsアプリです。画面の下端にタッチバーを表示し、起動中のアプリの切り替えや音量・メディアの操作などを指先で行えます。時計やCPU・GPUの使用率グラフも並べられるので、作業画面を開いたまま必要な情報を確認できます。
+WinTouchBarは、CORSAIR XENEON EDGE向けのカスタマイズ可能なWindows用タッチバーアプリです。画面の下端にタッチバーを表示し、起動中のアプリの切り替えや音量・メディアの操作などを指先で行えます。時計やCPU・GPUの使用率グラフも並べられるので、作業画面を開いたまま必要な情報を確認できます。
 
 - **作業に合わせたプロファイル**
 
@@ -17,6 +17,10 @@ WinTouchBarは、XENEON EDGEなどのタッチディスプレイにショート�
 - **自由な配置とプラグイン**
 
   配置編集画面で機能をタッチバーへドラッグし、対応するボタンの幅をブロック単位で調整できます。ボタンをグループにまとめたり、よく使うアプリやWebサイトを開くボタンを置いたりできます。プラグインでは、ボタン、スライダー、階層メニュー、表示専用タイルを追加できます。以下の開発ガイドでは、同梱のカウンターを使って配置と設定の手順を紹介します。
+
+## ダウンロード
+
+[最新リリース](https://github.com/hadnf/WinTouchBar/releases/latest)の **Assets** から、ファイル名が `_x64-setup.exe` で終わるWindows x64向けインストーラーをダウンロードしてください。インストーラーは未署名です。WebView2 Runtimeが未導入の場合、セットアップにはインターネット接続が必要です。
 
 ## 最初のプラグインを配置する
 
@@ -162,3 +166,7 @@ touchBar.on('menuSelect', ({ id }) => {
 | [slider.js](examples/plugins/counter/slider.js) | スライダーのプレビュー、確定、中断 |
 | [menu.js](examples/plugins/counter/menu.js) | 素数クイズ。開くたびに4択を作り、選んだ数字の次の階層に正誤を表示 |
 | [settings.html](examples/plugins/counter/settings.html) | 素数クイズの出題範囲の上限を設定。初期値は100で、8〜10,000の範囲で変更可能 |
+
+## ライセンス
+
+WinTouchBarは[Apache License 2.0](LICENSE)で配布しています。

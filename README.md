@@ -4,7 +4,7 @@
 
 ## About WinTouchBar
 
-WinTouchBar is a Windows app that puts shortcuts and system information on touch displays such as the XENEON EDGE. The touch bar appears along the bottom of the display, where you can switch between running apps or control volume and media with a tap. Add a clock and CPU or GPU usage graphs to keep that information visible while you work.
+WinTouchBar is a customizable Windows touch bar app for the CORSAIR XENEON EDGE. The touch bar appears along the bottom of the display, where you can switch between running apps or control volume and media with a tap. Add a clock and CPU or GPU usage graphs to keep that information visible while you work.
 
 - **Profiles for different tasks**
 
@@ -17,6 +17,10 @@ WinTouchBar is a Windows app that puts shortcuts and system information on touch
 - **Custom layouts and plugins**
 
   Drag widgets onto the touch bar in the layout editor and resize supported buttons in grid blocks. Group buttons or add shortcuts to your favorite apps and websites. Plugins can add buttons, sliders, nested menus, and display-only tiles. The guide below uses the bundled counter to show how to place and configure a plugin.
+
+## Download
+
+Download the Windows x64 installer from the [latest release](https://github.com/hadnf/WinTouchBar/releases/latest). In **Assets**, select the file ending in `_x64-setup.exe`. The installer is unsigned. If the WebView2 Runtime is missing, setup requires an internet connection.
 
 ## Add your first plugin
 
@@ -162,3 +166,7 @@ The plugin SDK blocks game mode changes, generic Tauri commands, file operations
 | [slider.js](examples/plugins/counter/slider.js) | Previewing, committing, and canceling slider changes. |
 | [menu.js](examples/plugins/counter/menu.js) | A prime-number quiz with four choices generated each time the menu opens and the result shown one level down. |
 | [settings.html](examples/plugins/counter/settings.html) | Setting the upper limit of the prime-number quiz. The default is 100, with an allowed range of 8–10,000. |
+
+## License
+
+WinTouchBar is licensed under the [Apache License 2.0](LICENSE).
